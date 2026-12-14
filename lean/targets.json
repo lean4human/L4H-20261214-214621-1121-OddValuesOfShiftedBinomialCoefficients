@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "ec6e17fb54b5631d902eca34b5076ee7362672acb61892e6baca75af18f43e28",
-      "source": {
-        "revision": "25ed67e9fd6bf1e969463cbfa869d23bf1c8f9e5",
-        "path": "README.md",
-        "sha256": "29d54ca923f569a866c440c1829ac1601eda72a19bdb2e27a41a1ce7b487de85",
-        "authors": [
-          "Yuqing He",
-          "Pingzhi Yuan"
-        ],
-        "locator": "Remark three dot seven on printed page 439, on the modulus two case of Problem three dot five.",
-        "prior_credit": "He and Yuan explicitly asked this case in the cited article. Their Theorem one dot six on printed page 431 gives an affirmative answer to the parent problem when the prime exceeds the upper index slope."
-      },
       "reading": {
         "en": {
           "statement": "Let $a,b$ be positive integers with $a>b$ and $a$ odd, and let $\\alpha,\\beta$ be arbitrary integers. Must some positive integer $n$ with $0\\le bn+\\beta\\le an+\\alpha$ satisfy the following congruence?\n$$\\binom{an+\\alpha}{bn+\\beta}\\equiv 1\\pmod{2}$$",
@@ -36,7 +23,44 @@
           "title": "Yuqing He 与 Pingzhi Yuan 的移位二项式系数奇偶性问题",
           "value": "问题考察二项式系数的上下标随同一个正整数作仿射变化时，上标斜率为奇数是否保证能取到奇数值。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "a 最小为 3，b 可为 1 或 2。n = 1 合法，n = 0 排除。下标为 0 或等于上标时系数为 1，二者均为 0 时也成立。任意移位可能使小 n 的下标为负。",
+        "correspondence": {
+          "conclusion": "对每组参数，询问是否存在一个正整数 n，使普通二项式系数 an + α 选 bn + β 的模二余数为 1。",
+          "correspondence": "整数全称绑定和三个蕴含前提给出任意合格斜率和移位。整数存在量词及合取要求同一个 n 为正且满足 0 ≤ bn + β ≤ an + α。两个 Int.toNat 在这些条件下保值。Nat.choose 的参数顺序对应上标与下标，系数模二非零等价于余数为 1。",
+          "definitions": "第 1 节把普通二项式系数定义在非负上下标上，按阶乘式取值，并在非负下标超过上标时取零。第 3 节开头使用上下标 an + α 和 bn + β。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=1 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=9",
+          "hypotheses": "第 3 节取正整数 a > b、任意整数 α、β，以及满足 gcd(p,a) = 1 的素数 p。取 p = 2 得 a 为奇数。存在见证 n 为正整数，并以论文定义下的系数检验。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=9 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=10 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=11",
+          "reviewer": "site-review-xzE4nCAbiXH_E2KalW491M5J_vBFQ6th1zNRFjYzxZE",
+          "scope": "审查冻结修订 1 的注 3.7 特例与出处归功。定理 1.6 处理 p > a > b > 0。问题 3.6 询问零移位时的整个剩余类集合。第 1.9 定理后另有 Sun 对角线问题，固定上游 result 对应那个问题。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=10 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=11 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.lean#L451-L456",
+          "source_statement": "Yuqing He 与 Pingzhi Yuan 在 2024 年论文第 3 节的问题 3.5 询问移位二项式系数能否在某个正整数处模 p 非零。印刷页 439 的注 3.7 明确提出 p = 2 的情形。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=9 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=10 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=11"
+        },
+        "dependencies": "冻结 Target 导入 Mathlib，使用整数次序、整数模二、Int.toNat、Nat.choose 和自然数模二。语义对应依赖整数次序、非负整数转换保值、普通系数的越界取零以及模二的两个余数。",
+        "domains": "a、b、α、β、n 及仿射下标均先在整数中解释。a > b > 0，a 为奇数，α 与 β 各自任意，n 取正整数。合法下标转为自然数，系数与模二余数均在自然数中解释。",
+        "evidence": {
+          "audit_sha256": "71795885c4a2ba455e0324fed634c88655155c03114e4b92263394130b7d1420",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f9c797e4d86963570e701c9e491f45b35843a39be854d8d5cbcb2ae04bb9344d"
+        },
+        "nonvacuity": "对任意合法参数，令 n ≥ max(1, −β, β − α)，即可同时满足两项下标边界。二项式系数的奇性仍须检验。例如 a = 3、b = 1、α = 1、β = 0 时，n = 1 得 4，n = 2 得 21。",
+        "preparer": "site-publication-25ed67e9fd6bf1e969463cbfa869d23bf1c8f9e5",
+        "reviewer": "site-review-xzE4nCAbiXH_E2KalW491M5J_vBFQ6th1zNRFjYzxZE",
+        "source_sha256": "29d54ca923f569a866c440c1829ac1601eda72a19bdb2e27a41a1ce7b487de85",
+        "target_digest": "ec6e17fb54b5631d902eca34b5076ee7362672acb61892e6baca75af18f43e28"
+      },
+      "source": {
+        "authors": [
+          "Yuqing He",
+          "Pingzhi Yuan"
+        ],
+        "locator": "Remark three dot seven on printed page 439, on the modulus two case of Problem three dot five.",
+        "path": "README.md",
+        "prior_credit": "He and Yuan explicitly asked this case in the cited article. Their Theorem one dot six on printed page 431 gives an affirmative answer to the parent problem when the prime exceeds the upper index slope.",
+        "revision": "25ed67e9fd6bf1e969463cbfa869d23bf1c8f9e5",
+        "sha256": "29d54ca923f569a866c440c1829ac1601eda72a19bdb2e27a41a1ce7b487de85"
+      },
+      "state": "ready",
+      "target_digest": "ec6e17fb54b5631d902eca34b5076ee7362672acb61892e6baca75af18f43e28"
     }
   }
 }
