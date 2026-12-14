@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "b = 0 或 b = a 都违反严格不等式。b = 1 可取。连同奇性约束，最小上标斜率为 a = 3。",
+      "clause": "ordered-positive-slopes",
+      "conclusion": "Lean 以两个前提覆盖原文的全部斜率对。对任意合格斜率，bn + β 及两下标之差 (a − b)n + α − β 都随 n 严格增大。",
+      "definitions": "整数的严格次序具有传递性，0 < b < a 推出 0 < a。结合整数的离散性，b ≥ 1 且 a − b ≥ 1。",
+      "dependencies": "整数的乘法、减法和严格次序。上标斜率的正性由两个前提推出。",
+      "hypotheses": "保持第 3 节开头 a > b 且二者为正整数的设定。两个斜率依次乘同一个 n。",
+      "nonvacuity": "a = 3 时 b = 1、2 均合法。两种取值在 α = β = 0、n = 1 时的二项式系数均为 3。",
+      "quantifiers": "全称量化整数 a 和 b。对满足 0 < b 与 b < a 的每一组斜率，才要求相应结论。",
+      "scope_and_credit": "逐字证据见 README 第 5 行和 Target 第 4 行。斜率约束来自 He 与 Yuan 第 3 节开头，供问题 3.5 和注 3.7 使用。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=9 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=10 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=11",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a = 2 即使配 b = 1 也因余数为 0 被排除。a = 3 的余数为 1。",
+      "clause": "odd-upper-slope",
+      "conclusion": "模二特例精确保留上标斜率的互素限制。下标斜率 b 可取奇数或偶数，移位的奇偶性也任意。",
+      "definitions": "对正模数 2，整数 a 的余数为 0 或 1。因此 gcd(2,a) = 1 当且仅当 2 不整除 a，当且仅当 a % 2 = 1。",
+      "dependencies": "整数取模及 2 为素数。该前提使用整数余数，最终系数使用自然数余数。",
+      "hypotheses": "源文的素数 p 满足 gcd(p,a) = 1。注 3.7 令 p = 2，2 本身满足素性条件。",
+      "nonvacuity": "a = 5、b = 2 满足互素和大小条件，α = β = 0、n = 1 时系数为 10，说明斜率奇性条件与所求系数的奇性是两个独立检验。",
+      "quantifiers": "对每一组已全称量化的斜率和移位，继续以 a 是奇数为前提。模数 2 固定。",
+      "scope_and_credit": "逐字证据见 README 第 5 行和 Target 第 4 行。互素假设和模二特例分别来自 He 与 Yuan 第 3 节开头与注 3.7。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=9 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=11",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零移位与负移位均属于参数域。α 为负而 β 为正时，仍可由同一个正 n 使两个下标合法。",
+      "clause": "arbitrary-integer-shifts",
+      "conclusion": "全部符号组合都保留。令 N = max(1, −β, β − α)，则任意整数 n ≥ N 都有 bn + β ≥ n + β ≥ 0 及 (a − b)n + α − β ≥ n + α − β ≥ 0。",
+      "definitions": "α 加在整数上标 a n 上，β 加在整数下标 b n 上。先在 ℤ 中计算完整下标，随后在选定见证处转为自然数。",
+      "dependencies": "整数仿射表达式及 b ≥ 1、a − b ≥ 1。索引的自然数转换出现在两项见证边界之后。",
+      "hypotheses": "源文写 α、β 为任意整数。冻结条件仅检验见证所产生的下标顺序与非负性。",
+      "nonvacuity": "取 a = 3、b = 1、α = −1、β = 1 和 n = 1，两下标均为 2，系数为 1。",
+      "quantifiers": "α 和 β 各自全称量化于 ℤ，两者可以独立取值。它们在存在量化 n 的外层固定。",
+      "scope_and_credit": "逐字证据见 README 第 5 行和 Target 第 4 行。任意整数移位沿用 He 与 Yuan 第 3 节开头的设定，也与引言写法一致。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=2 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=9 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 1 可以检验，n = 0 被明确排除，即使在零移位下零给出二项式系数 1。题面容许任意大的正整数。",
+      "clause": "positive-witness",
+      "conclusion": "存在一个合格正整数即为肯定答案。正性、两项下标约束和取余条件是同一见证的合取。",
+      "definitions": "整数 n 满足 0 < n 当且仅当 n 是正整数。所有出现的 n 由同一个存在量词约束。",
+      "dependencies": "整数正性、存在量词和合取。两个仿射表达式共用 n。",
+      "hypotheses": "问题 3.5 写存在 n ∈ ℕ。印刷页 431 的引言重述该问题时写 a positive integer n，印刷页 437 的 Lemma 3.1 证明也用 positive integers 描述同一节的 ℕ 中见证。",
+      "nonvacuity": "当 a = 3、b = 1、α = 1、β = 0 时，n = 1 给出 4 选 1 等于 4，n = 2 给出 7 选 2 等于 21，后者是合法见证。",
+      "quantifiers": "对每组满足前提的 a、b、α、β，存在一个整数 n，同时满足正性、下标范围及奇性。见证可依赖全部四个参数。",
+      "scope_and_credit": "逐字证据见 README 第 5 行和 Target 第 5 行。正见证的措辞见 He 与 Yuan 的引言和第 3 节。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=9 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "V = 0 包含在内，任何合法 U 都有 U 选 0 等于 1。",
+      "clause": "nonnegative-lower-index",
+      "conclusion": "下标约束使转换保值。举例而言，a = 3、b = 1、α = 0、β = −2、n = 1 时 V = −1。裸转换会产生 3 选 0 等于 1，该 n 违反非负性。",
+      "definitions": "下标是整数 V = bn + β。V ≥ 0 时 Int.toNat V 表示相同的非负整数。V < 0 时 Int.toNat V 会取 0。",
+      "dependencies": "整数加乘及 Int.toNat 在非负整数上的通常含义。上标非负性由下一项与本项共同推出。",
+      "hypotheses": "原文第 1 节只对非负上下标定义普通二项式系数。任意负移位可能使小 n 处的下标越界。",
+      "nonvacuity": "当 a = 3、b = 1、α = 0、β = −1、n = 1 时 U = 3、V = 0，系数为 1。",
+      "quantifiers": "非负性在所选的 n 处检验，属于存在量词内部。",
+      "scope_and_credit": "逐字证据见 README 第 5 行和 Target 第 6 行。He 与 Yuan 第 1 节给出下标的定义域，冻结题面把它显式写在见证上。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=1 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "V = U 包含在内，系数等于 1。若 U = −1、V = 0，该条件排除把负上标转成 0 而产生的 0 选 0。",
+      "clause": "ordered-indices",
+      "conclusion": "任何在原约定内余 1 的候选都满足 V ≤ U，因为 V > U 时余数是 0。反过来，每个通过两项边界且余 1 的 Lean 见证对应原文定义内的同一个系数。",
+      "definitions": "这是两个带移位的整数下标之间的比较。结合 0 ≤ V，传递性给出 0 ≤ V ≤ U，因此 U 也能保值地转为自然数。",
+      "dependencies": "整数次序的传递性和普通二项式系数的越界取零约定。",
+      "hypotheses": "原文规定非负 V 大于非负 U 时系数为 0。负的 U 或 V 超出其定义域。",
+      "nonvacuity": "取 a = 3、b = 1、α = −3、β = −1、n = 1，得 U = V = 0，且 0 选 0 等于 1。",
+      "quantifiers": "同一个存在见证 n 还须满足 V ≤ U，其中 U = an + α，V = bn + β。",
+      "scope_and_credit": "逐字证据见 README 第 5 行和 Target 第 7 行。次序条件由 He 与 Yuan 第 1 节的定义与问题 3.5 的非零要求共同导出。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=1 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 V 为 0 或 U 时恰有一个子集。自然数越界 V > U 时没有该大小的子集。",
+      "clause": "ordinary-binomial",
+      "conclusion": "Lean 求的是 an + α 选 bn + β。它的自然数结果直接参与随后的模二运算。",
+      "definitions": "对 0 ≤ V ≤ U，Nat.choose 把自然数上标 U 作为第一参数，下标 V 作为第二参数。它计数 U 个元素的 V 元子集，值等于 U! 除以 V!(U − V)!。",
+      "dependencies": "Mathlib 的 Nat.choose 与整数到自然数的转换。论证使用普通二项式系数的计数及阶乘表达。",
+      "hypotheses": "两项整数边界保证自然数上的两个参数等于原下标。论文按非负整数上的普通二项式系数定义，也规定 V > U 时取零。",
+      "nonvacuity": "取 a = 3、b = 1、α = 1、β = 0、n = 2，得到 7 选 2 等于 21。",
+      "quantifiers": "对已经选定并通过边界检验的 n，把其一对下标代入普通二项式系数。系数的计算由该下标对唯一确定。",
+      "scope_and_credit": "逐字证据见 README 第 14 行和 Target 第 8 行。系数定义来自论文第 1 节，两个特定下标见问题 3.5。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=1 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "系数 0 或任意偶数的余数为 0，系数 1 或任意奇数的余数为 1。",
+      "clause": "residue-one",
+      "conclusion": "给定 a、b、α、β，原题的任何正见证满足 Lean 的两项下标边界与余数等式。反过来，取 Lean 的同一个 n 及转换前的原下标，便得到定义域内的原文模二非零见证。",
+      "definitions": "令 C 为非负整数二项式系数。除法算法给出 C = 2q + r，且 r 只能是 0 或 1。因此 C 不同余于 0 模 2 当且仅当 C % 2 = 1。",
+      "dependencies": "自然数带余除法和普通二项式系数。数学对应只需要余数的取值范围。",
+      "hypotheses": "注 3.7 指定 p = 2。先按第 1 节约定取合法下标，再对完整系数取余。",
+      "nonvacuity": "在 a = 3、b = 1、α = 1、β = 0 时，n = 1 的系数为 4，n = 2 的系数为 21，分别检验同一参数组的两种余数。",
+      "quantifiers": "对每个外层合法参数组，所选择的同一个 n 须使该二项式系数的模二余数等于 1。",
+      "scope_and_credit": "逐字证据见 README 第 6 行和 Target 第 8 行。He 与 Yuan 提出问题 3.5，并在注 3.7 单列 p = 2。定理 1.6 的 p > a 范围与本题 a ≥ 3 的模二范围没有交集。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=9 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=10 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=11",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f9c797e4d86963570e701c9e491f45b35843a39be854d8d5cbcb2ae04bb9344d",
+  "repository": "lean4human/L4H-20261214-214621-1121-OddValuesOfShiftedBinomialCoefficients",
+  "reviewer_operation": "site-review-xzE4nCAbiXH_E2KalW491M5J_vBFQ6th1zNRFjYzxZE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261214-214621-1121-OddValuesOfShiftedBinomialCoefficients 对应管理记录 6b2063adf46af89394c31121，冻结修订为 1。review-context.json 等于 HTTP 200 的 review-envelope.json 正文，记录的审核状态为 awaiting_review，源提交和 Target 摘要与本证据的坐标一致。管理详情记录的题号、已发布修订、仓库及出版路径与冻结上下文一致。README 第 1、5 至 6、10、14 行的标题、陈述、出处和定义逐字匹配登记。登记及实施出版请求的中文陈述、来源和定义逐字匹配。冻结 Target、实施目录 Target 以及登记和出版请求解码后的 leanStatement 逐字节一致，含末尾换行。重算的 Target SHA-256 等于冻结摘要。https://github.com/lean4human/L4H-20261214-214621-1121-OddValuesOfShiftedBinomialCoefficients/blob/25ed67e9fd6bf1e969463cbfa869d23bf1c8f9e5/README.md https://github.com/lean4human/L4H-20261214-214621-1121-OddValuesOfShiftedBinomialCoefficients/blob/25ed67e9fd6bf1e969463cbfa869d23bf1c8f9e5/lean/targets/proposition/Target.lean\n\n核对的期刊 PDF 的 SHA-256 为 41b9acbfa2d796542cd4564c8bafc242baed7bec59bd2d47d5100eca237dcfd5，与来源坐标一致。首页署名 Yuqing He、Pingzhi Yuan，卷期为 67 (115) 第 4 期，年份 2024，页码 429 至 448。PDF 第 9 页（印刷页 437）列出 a > b 为正整数、α 和 β 为任意整数、p 为满足 gcd(p,a) = 1 的素数。PDF 第 10 页（印刷页 438）的问题 3.5 询问存在 n ∈ ℕ 使 an + α 选 bn + β 模 p 非零。PDF 第 11 页（印刷页 439）的注 3.7 明言 “we even do not know the answer of Problem 3.5 for p = 2.” PDF 第 3 页（印刷页 431）在引出定理 1.6 前把这项存在问题写为 a positive integer n，与第 3 节用法一致。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=1 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=9 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=10 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=11\n\n论文首页给出普通二项式系数的非负定义域与下标越界时的零值。固定整数 a、b、α、β 后，令 U = an + α、V = bn + β。其定义域内的模二非零见证必有 V ≤ U，因为非负的 V > U 时系数取零。故原文的任一合格正见证满足 0 ≤ V ≤ U。反向用同一个 Lean 见证，U、V 均非负且转换保值，故自然数系数就是论文的整数值。模 2 的余数只有 0 与 1，给出所需双向等价。任意移位下只要 n ≥ max(1, −β, β − α)，由 b ≥ 1 和 a − b ≥ 1 可满足下标边界。显式边界遵循原文的普通系数约定，且保留外层全部整数移位。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=1 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=9 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=10 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=11\n\n归功与登记的 authors、references origin proposers 和论文署名一致。印刷页 430 的猜想 1.5 是 Guo 与 Krattenthaler 对全部剩余类及无限多见证的猜想，印刷页 431 记载 Vsemirnov 的反例。He 与 Yuan 提出的非零存在问题及明确的模二特例可分别作答。其定理 1.6 的假设为 p > a > b > 0，而本题 p = 2、a ≥ 3，故该定理在此没有实例。相邻问题 3.6 针对零移位的 A(a,b)，目标是辨认整套剩余类。原文将注 3.7 的特例留作开放问题。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=2 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=9 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=10 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=11\n\n上游 50f87a5ea580d2bba98f99482c9e322ec52522fe 的 dossier、Library、Lean、Blueprint 与 Golden/Frozen 快照逐件重算了 SHA-256 和 Git blob 标识，均与来源登记一致。其 Lean claim 对每个 k ≥ 3 要求一个正 n，使移动因子 (k − 1)n + 1 不整除 k²n 选 kn，result 证明该 claim。其余四件与该声明对齐，指向印刷页 431 的定理 1.9 后的 Sun 对角线问题。就算代入零移位和 a = k²、b = k，移动因子的非整除也不推出系数为奇数。固定实施目录提供本件的 Target 和出版请求。所给实施材料足以核对题面及归功，未给出注 3.7 特例的适用证明或否证，审查据此认可题面对应与来源归属。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=11 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Problems/sun-diagonal-binomial-nondivisibility.md https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Library/Digit/heyuan2024binomialconjectures.md https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.lean#L30-L34 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.lean#L450-L456 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Blueprint/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.md https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Golden/Frozen/state/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.lean.json\n\n参照指定 remark3Item2 请求及同目录 response.json、after.json、disclosure.json。三份响应的 HTTP 状态均为 200，后续审核状态为 submitted，修订从 1 增至 2，源提交和 Target 摘要保持一致。披露记录与响应指向同一管理对象，outcome 为 accepted，httpStatus 为 200。移除示例请求的 agentDisclosure 后，按键排序、紧凑序列化为 UTF-8 再作 SHA-256，得到 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，与披露记录的 requestDigest 一致。本证据对应这份已受理请求的摘要载荷，使用同样的 review_scope 层级、英中 reading 各三项纯文字、逐字 evidence 对及逐条 audit 字段，采用 supported 和 matches 枚举。",
+  "source_digest": "29d54ca923f569a866c440c1829ac1601eda72a19bdb2e27a41a1ce7b487de85",
+  "target_id": "proposition"
+}
