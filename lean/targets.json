@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-214621-1121-OddValuesOfShiftedBinomialCoefficients",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "ec6e17fb54b5631d902eca34b5076ee7362672acb61892e6baca75af18f43e28",
+      "source": {
+        "revision": "25ed67e9fd6bf1e969463cbfa869d23bf1c8f9e5",
+        "path": "README.md",
+        "sha256": "29d54ca923f569a866c440c1829ac1601eda72a19bdb2e27a41a1ce7b487de85",
+        "authors": [
+          "Yuqing He",
+          "Pingzhi Yuan"
+        ],
+        "locator": "Remark three dot seven on printed page 439, on the modulus two case of Problem three dot five.",
+        "prior_credit": "He and Yuan explicitly asked this case in the cited article. Their Theorem one dot six on printed page 431 gives an affirmative answer to the parent problem when the prime exceeds the upper index slope."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $a,b$ be positive integers with $a>b$ and $a$ odd, and let $\\alpha,\\beta$ be arbitrary integers. Must some positive integer $n$ with $0\\le bn+\\beta\\le an+\\alpha$ satisfy the following congruence?\n$$\\binom{an+\\alpha}{bn+\\beta}\\equiv 1\\pmod{2}$$",
+          "title": "He and Yuan's parity question for shifted binomial coefficients",
+          "value": "The question asks whether odd values must occur when both indices of the binomial coefficient are affine functions of the same positive integer and the upper index has odd slope."
+        },
+        "zh": {
+          "statement": "设 $a,b$ 为正整数，满足 $a>b$ 且 $a$ 为奇数。令 $\\alpha,\\beta$ 为任意整数。是否必存在正整数 $n$，满足 $0\\le bn+\\beta\\le an+\\alpha$，并使下式成立？\n$$\\binom{an+\\alpha}{bn+\\beta}\\equiv 1\\pmod{2}$$",
+          "title": "Yuqing He 与 Pingzhi Yuan 的移位二项式系数奇偶性问题",
+          "value": "问题考察二项式系数的上下标随同一个正整数作仿射变化时，上标斜率为奇数是否保证能取到奇数值。"
+        }
+      }
+    }
+  }
 }
